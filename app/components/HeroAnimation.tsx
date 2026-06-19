@@ -3,24 +3,37 @@
 import { motion } from 'framer-motion';
 import { useEffect, useState } from 'react';
 
+type Ray = {
+  id: number;
+  rotate: number;
+  opacityDelay: number;
+};
+
+type Particle = {
+  id: number;
+  x: number;
+  y: number;
+  size: number;
+  duration: number;
+};
+
 export default function HeroAnimation() {
   const rand = (seed: number) => {
     const x = Math.sin(seed) * 10000;
     return x - Math.floor(x);
   };
 
-  const [rays, setRays] = useState<any[]>([]);
-  const [particles, setParticles] = useState<any[]>([]);
+  const [rays, setRays] = useState<Ray[]>([]);
+  const [particles, setParticles] = useState<Particle[]>([]);
 
   useEffect(() => {
-    // Rays (можно оставить как есть, но перенесём для надёжности)
+ 
     const generatedRays = Array.from({ length: 120 }, (_, i) => ({
       id: i,
       rotate: i * 0.92,
       opacityDelay: i * 0.03,
     }));
 
-    // Particles
     const generatedParticles = Array.from({ length: 54 }, (_, i) => {
       const angle = i * (Math.PI / 42);
       const distance = 70 + rand(i + 1) * 280;
@@ -38,13 +51,11 @@ export default function HeroAnimation() {
     setParticles(generatedParticles);
   }, []);
 
-  // 👉 важно: не рендерим пока нет данных
   if (particles.length === 0) return null;
 
   return (
     <div className="absolute inset-0 overflow-hidden pointer-events-none bg-[#0D0E11]">
       <div className="absolute top-0 left-0">
-        {/* Rays */}
         {rays.map((ray) => (
           <motion.div
             key={`ray-${ray.id}`}
@@ -70,7 +81,6 @@ export default function HeroAnimation() {
           />
         ))}
 
-        {/* Particles */}
         {particles.map((particle) => (
           <motion.div
             key={`particle-${particle.id}`}
@@ -97,8 +107,6 @@ export default function HeroAnimation() {
           />
         ))}
       </div>
-
-      {/* Gradient overlay */}
       <div className="absolute inset-0 bg-gradient-to-r from-transparent via-[#0D0E11]/70 to-[#0D0E11]" />
     </div>
   );

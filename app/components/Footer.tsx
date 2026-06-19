@@ -57,7 +57,6 @@ export default function Footer() {
                     <Link href={href} className="text-[#7E7E81] hover:text-white transition-colors text-sm lg:text-base">
                       {link}
                     </Link>
-                    {/* Теперь без as any, всё чисто */}
                     {section.badges?.[link] && (
                       <span className="text-[10px] px-2 py-0.5 bg-[#1A1A1A] border border-[#262626] rounded-md text-white font-medium">
                         {section.badges[link]}

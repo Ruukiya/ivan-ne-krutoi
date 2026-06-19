@@ -30,7 +30,7 @@ export default function PostsSection({ initialPosts }: Props) {
 
       const alreadyLiked = new Set<string>();
       initialPosts.forEach((post) => {
-        const hasLiked = post.likes?.some((like: any) => like.authorId === userId);
+        const hasLiked = post.likes?.some((like) => like.authorId === userId);
         if (hasLiked) alreadyLiked.add(post.id);
       });
       setLikedPosts(alreadyLiked);

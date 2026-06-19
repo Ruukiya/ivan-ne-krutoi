@@ -41,8 +41,6 @@ export default function HeadlinesSection({ headlines }: Props) {
             <ArrowUpRight size={18} className="text-[#FFD11A] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
           </button>
         </div>
-
-        {/* СПИСОК СТАТЕЙ */}
         <div className="flex flex-col">
           <AnimatePresence mode="popLayout">
             {headlines.map((article) => (
@@ -55,8 +53,6 @@ export default function HeadlinesSection({ headlines }: Props) {
                 transition={{ duration: 0.4 }}
                 className="p-4 sm:p-6 lg:p-12 border-b border-[#262626] last:border-b-0 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 lg:gap-8 group hover:bg-[#1A1A1C]/20 transition-colors duration-300"
               >
-
-                {/* Левая колонка: Автор */}
                 <div className="flex items-center gap-3 lg:w-[220px] flex-shrink-0">
                   <img
                     src={article.author.avatar}
@@ -73,7 +69,7 @@ export default function HeadlinesSection({ headlines }: Props) {
                   </div>
                 </div>
 
-                {/* Средняя колонка: Контент */}
+             
                 <div className="flex-grow flex flex-col gap-2 max-w-[720px]">
                   <h3 className="text-lg sm:text-xl lg:text-[22px] font-semibold text-white leading-tight group-hover:text-[#FFD11A] transition-colors">
                     {article.title}
@@ -83,7 +79,7 @@ export default function HeadlinesSection({ headlines }: Props) {
                   </p>
                 </div>
 
-                {/* Правая колонка: Кнопка */}
+               
                 <div className="flex-shrink-0 w-full lg:w-auto flex justify-start lg:justify-end">
                   <button className="inline-flex items-center gap-3 bg-[#141414] border border-[#262626] px-5 py-3.5 rounded-[10px] text-[#98989A] transition-all duration-300 hover:bg-[#1A1A1A] hover:text-white hover:border-[#3a3a3a] cursor-pointer group/btn">
                     <span className="text-sm font-medium">Read More</span>

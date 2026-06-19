@@ -1,20 +1,19 @@
 import NewsHero from '../components/NewsHero';
+import HeadlinesSection from '../components/HeadlinesSection';
 import CTASection from '../components/CTASection';
 import PostsSection from '../components/PostsSection';
 import {
   getFeaturedNews,
   getNewsTeasers,
   getHeadlines,
-  getVideos,
   getAllPosts,
 } from '@/lib/db';
 
 export default async function NewsPage() {
-  const [featured, teasers, headlines, videos, posts] = await Promise.all([
+  const [featured, teasers, headlines, posts] = await Promise.all([
     getFeaturedNews(),
     getNewsTeasers(),
     getHeadlines(),
-    getVideos(),
     getAllPosts(),
   ]);
 
@@ -25,6 +24,7 @@ export default async function NewsPage() {
         smallArticles={teasers ?? []}
       />
       
+      <HeadlinesSection headlines={headlines ?? []} />
       <PostsSection initialPosts={posts} />
 
       {/* можешь добавить остальные секции */}

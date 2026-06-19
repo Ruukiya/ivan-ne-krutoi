@@ -201,12 +201,11 @@ export default function BlogOpenPage({ post, similarNews }: Props) {
                       </span>
                     </div>
 
-                    {/* ❗ FIX: убран blog.id */}
                     <Link
-                      href={`/blogs/${item.id ?? ''}`}
+                      href={`/news/${item.id ?? 1}`}
                       className="inline-flex items-center gap-2 text-[#98989A] hover:text-white text-xs font-medium transition-colors group/btn"
                     >
-                      <span>View Blog</span>
+                      <span>View News</span>
                       <ArrowUpRight
                         size={14}
                         className="text-[#FFD11A] group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform"

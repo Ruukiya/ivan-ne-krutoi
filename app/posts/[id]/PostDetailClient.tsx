@@ -25,7 +25,7 @@ export default function PostDetailClient({ initialPost }: Props) {
       const user = JSON.parse(userStr);
       const userId = user.id;
       if (!userId) return;
-      const hasLiked = initialPost.likes?.some((like: any) => like.authorId === userId);
+      const hasLiked = initialPost.likes?.some((like) => like.authorId === userId);
       setIsLiked(!!hasLiked);
     } catch {
       // не авторизован
@@ -225,7 +225,7 @@ export default function PostDetailClient({ initialPost }: Props) {
             </form>
  
             <div className="space-y-6">
-              {(post.comments ?? []).filter(Boolean).map((comment: any) => (
+              {(post.comments ?? []).filter(Boolean).map((comment) => (
                 <div key={comment.id} className="bg-[#1A1A1A] border border-[#262626] rounded-lg p-6">
                   <div className="flex items-center gap-3 mb-4">
                     <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#FFD700] to-[#FFA500] flex items-center justify-center overflow-hidden">
@@ -240,7 +240,7 @@ export default function PostDetailClient({ initialPost }: Props) {
                       <p className="text-[#98989A] text-xs">{new Date(comment.createdAt).toLocaleString()}</p>
                     </div>
                   </div>
-                  <p className="text-[#E0E0E0]">{comment.content ?? comment.text}</p>
+                  <p className="text-[#E0E0E0]">{comment.content}</p>
                 </div>
               ))}
  

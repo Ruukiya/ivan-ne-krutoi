@@ -7,6 +7,7 @@ import { ArrowUpRight, Heart, Eye } from 'lucide-react';
 
 interface Blog {
   id: number;
+  slug?: string;
   category: string;
   title: string;
   desc: string;
@@ -42,6 +43,7 @@ export default function BlogsSection({ initialBlogs }: Props) {
   const hardcodedBlogs: Blog[] = [
     {
       id: 1,
+      slug: 'neural-networks',
       category: 'Artificial Intelligence',
       title: 'A Deep Dive into Neural Networks',
       desc: 'Explore how artificial neural networks learn, adapt, and process complex information to mimic the human brain.',
@@ -56,6 +58,7 @@ export default function BlogsSection({ initialBlogs }: Props) {
     },
     {
       id: 2,
+      slug: 'autonomous-robotics',
       category: 'Robotics',
       title: 'The Rise of Autonomous Robotics',
       desc: 'How self-driving systems and collaborative robots are redefining warehousing, manufacturing, and household chores.',
@@ -70,6 +73,7 @@ export default function BlogsSection({ initialBlogs }: Props) {
     },
     {
       id: 3,
+      slug: 'ai-ethics',
       category: 'Tech & Society',
       title: 'AI Ethics: Navigating the Future',
       desc: 'Understanding the ethical implications of artificial intelligence, from biased algorithms to job displacement concerns.',
@@ -84,6 +88,7 @@ export default function BlogsSection({ initialBlogs }: Props) {
     },
     {
       id: 4,
+      slug: 'quantum-computing',
       category: 'Future Tech',
       title: 'Quantum Computing: The Next Frontier',
       desc: 'How quantum bits (qubits) will unlock computing speeds that were previously thought to be mathematically impossible.',
@@ -98,6 +103,7 @@ export default function BlogsSection({ initialBlogs }: Props) {
     },
     {
       id: 5,
+      slug: 'crispr-ai-drug-discovery',
       category: 'Biotechnology',
       title: 'CRISPR and AI in Drug Discovery',
       desc: 'Using machine learning models to predict gene editing outcomes and accelerate biological breakthroughs in medicine.',
@@ -211,7 +217,7 @@ export default function BlogsSection({ initialBlogs }: Props) {
                       </div>
                       <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[#262626] bg-[#1A1A1A] text-[#7E7E81] text-xs">
                         <Eye size={14} className="text-[#FFD11A]" />
-                        <span>{blog.metrics?.likes ?? 0}</span>
+                        <span>{blog.metrics?.views ?? 0}</span>
                       </div>
                       {(blog.tags ?? []).map((tag, idx) => (
                         <span
@@ -227,7 +233,7 @@ export default function BlogsSection({ initialBlogs }: Props) {
                   {/* Кнопка */}
                   <div className="flex-shrink-0 w-full lg:w-auto flex justify-end lg:block">
                     <Link
-                      href={`/blogs/${blog.id}`}
+                      href={`/blogs/${blog.slug ?? blog.id}`}
                       className="inline-flex items-center gap-3 bg-[#141414] border border-[#262626] px-5 py-3.5 rounded-[10px] text-[#98989A] transition-all duration-300 hover:bg-[#1A1A1A] hover:text-white hover:border-[#3a3a3a] cursor-pointer group w-full lg:w-auto justify-center"
                     >
                       <span className="text-sm font-medium">Read Blog</span>

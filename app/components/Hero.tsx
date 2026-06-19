@@ -90,7 +90,6 @@ export default function Hero({ initialStats }: HeroProps) {
     <section className="bg-[#141414] text-white border-b border-[#262626]">
       <div className="max-w-[1536px] mx-auto flex flex-col lg:flex-row border-x border-[#262626]">
 
-        {/* ЛЕВАЯ КОЛОНКА */}
         <div className="flex-[1.2] flex flex-col lg:border-r border-[#262626]">
           <div className="px-6 pt-10 pb-8 lg:px-20 lg:pt-20 lg:pb-16 flex flex-col gap-6 flex-grow">
             <motion.p
@@ -121,7 +120,6 @@ export default function Hero({ initialStats }: HeroProps) {
             </motion.p>
           </div>
 
-          {/* Блок статистики */}
           <div className="grid grid-cols-3 border-t border-[#262626]">
             {stats.map((stat, i) => (
               <div
@@ -144,7 +142,6 @@ export default function Hero({ initialStats }: HeroProps) {
           </div>
         </div>
 
-        {/* ПРАВАЯ КОЛОНКА */}
         <div className="flex-1 relative min-h-[360px] sm:min-h-[480px] lg:min-h-full overflow-hidden bg-[#0D0E11]">
           <div className="absolute inset-0 z-0">
             <HeroAnimation />
@@ -156,7 +153,7 @@ export default function Hero({ initialStats }: HeroProps) {
             transition={{ duration: 0.8, ease: 'easeOut' }}
             className="absolute z-10 left-6 bottom-8 sm:left-8 sm:bottom-10 md:left-12 md:bottom-14 flex flex-col items-start gap-6"
           >
-            {/* Аватары */}
+       
             <div className="flex items-center p-2 rounded-[100px] border border-[#262626] bg-[#1A1A1A]">
               {avatars.map((src, i) => (
                 <img
@@ -184,8 +181,6 @@ export default function Hero({ initialStats }: HeroProps) {
           </motion.div>
         </div>
       </div>
-
-      {/* НИЖНИЕ КАРТОЧКИ */}
       <div className="max-w-[1536px] mx-auto grid grid-cols-1 md:grid-cols-3 border-t border-[#262626] border-x border-x-[#262626]">
         {features.map((item, i) => (
           <div
